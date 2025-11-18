@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>딸깍 연구소 - 초고속 썸네일 스튜디오</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="무료로 다양한 비율(1:1, 9:16, 16:9 등)의 블로그 썸네일을 쉽고 빠르게 제작하세요.">
+    <meta name="keywords" content="썸네일 제작, 블로그 썸네일, 썸네일 생성기, 무료 디자인 도구">
+    <meta name="author" content="minus1step">
+    <meta name="theme-color" content="#1a1a2e">
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="딸깍 연구소 - 초고속 썸네일 스튜디오">
+    <meta property="og:description" content="다크 미니멀 디자인의 전문적인 썸네일 생성기">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎨</text></svg>">
+    
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-RWS3BEEQ84"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-RWS3BEEQ84');
+    </script>
+    
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9257454501555292" crossorigin="anonymous"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Black+Han+Sans&family=Jua&family=Nanum+Gothic:wght@400;700;800&family=Do+Hyeon&family=Gamja+Flower&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Serif+KR:wght@300;400;500;600;700&family=Gothic+A1:wght@300;400;500;600;700&family=Gugi&family=Poor+Story&family=Stylish&family=Hi+Melody&family=Cute+Font&family=Dokdo&family=Gaegu:wght@300;400;700&family=Song+Myung&display=swap&subset=korean" rel="stylesheet">
+    
+    <!-- Notion Dark Mode CSS -->
+    <link rel="stylesheet" href="notion-dark.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 헤더 -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1>
+                    <span class="title-main">딸깍 연구소</span>
+                    <span class="title-divider">-</span>
+                    <span class="title-sub">초고속 썸네일 스튜디오</span>
+                </h1>
+                <a href="https://just-oneclick.tistory.com/" target="_blank" rel="noopener noreferrer" class="blog-link">
+                    <span class="blog-icon">🔗</span>
+                    just-oneclick.tistory.com
+                </a>
+            </div>
+        </header>
+
+        <!-- 메인 컨텐츠 - 좌우 패널 레이아웃 -->
+        <main class="main-workspace">
+            <!-- 좌측: 색상 팔레트 패널 -->
+            <aside class="control-panel control-panel-left">
+                <!-- 배경 색상 설정 -->
+                <div class="control-group">
+                    <label class="control-label">배경 색상</label>
+                    <div class="color-input-wrapper">
+                        <input type="color" id="bgColor" value="#667eea">
+                        <input type="text" class="color-hex" id="bgColorText" value="#667eea">
+                    </div>
+                    <div class="color-palette" id="bgPalette"></div>
+                </div>
+
+                <!-- 텍스트 색상 설정 -->
+                <div class="control-group">
+                    <label class="control-label">텍스트 색상</label>
+                    <div class="color-input-wrapper">
+                        <input type="color" id="textColor" value="#ffffff">
+                        <input type="text" class="color-hex" id="textColorText" value="#ffffff">
+                    </div>
+                    <div class="color-palette" id="textPalette"></div>
+                </div>
+
+                <!-- 텍스트 테두리 -->
+                <div class="control-group">
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" id="textStroke" class="checkbox-input">
+                        <label for="textStroke" class="checkbox-label">텍스트 테두리</label>
+                    </div>
+                    <div id="strokeControls" class="sub-controls">
+                        <div class="color-input-wrapper">
+                            <input type="color" id="strokeColor" value="#000000">
+                            <input type="text" class="color-hex" id="strokeColorText" value="#000000">
+                        </div>
+                        <div class="color-palette" id="strokePalette"></div>
+                        <div class="slider-wrapper">
+                            <input type="range" id="strokeWidth" min="1" max="20" value="8" step="1" class="range-input">
+                            <span class="slider-value" id="strokeWidthValue">8px</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 캔버스 테두리 -->
+                <div class="control-group">
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" id="canvasBorder" class="checkbox-input">
+                        <label for="canvasBorder" class="checkbox-label">썸네일 테두리</label>
+                    </div>
+                    <div id="borderControls" class="sub-controls">
+                        <div class="color-input-wrapper">
+                            <input type="color" id="borderColor" value="#ffffff">
+                            <input type="text" class="color-hex" id="borderColorText" value="#ffffff">
+                        </div>
+                        <div class="color-palette" id="borderPalette"></div>
+                        <div class="slider-wrapper">
+                            <input type="range" id="borderWidth" min="5" max="100" value="20" step="5" class="range-input">
+                            <span class="slider-value" id="borderWidthValue">20px</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- 중앙: 캔버스 영역 -->
+            <section class="canvas-section">
+                <div class="canvas-wrapper">
+                    <canvas id="canvas" width="800" height="800"></canvas>
+                </div>
+                <div class="action-bar">
+                    <button class="btn btn-primary download-button" type="button" onclick="downloadThumbnail()">
+                        <span class="btn-icon">↓</span>
+                        <span id="downloadText">다운로드</span>
+                    </button>
+                    <div class="history-actions">
+                        <button class="btn btn-secondary history-button" type="button" onclick="undo()">
+                            <span class="btn-icon">↺</span>
+                            되돌리기
+                        </button>
+                        <button class="btn btn-secondary history-button" type="button" onclick="redo()">
+                            <span class="btn-icon">↻</span>
+                            다시 실행
+                        </button>
+                    </div>
+                    <button class="btn btn-secondary" type="button" onclick="randomizeStyle()">
+                        <span class="btn-icon">🎲</span>
+                        랜덤
+                    </button>
+                    <button class="btn btn-ghost" type="button" onclick="resetSettings()">
+                        <span class="btn-icon">⟳</span>
+                        초기화
+                    </button>
+                </div>
+            </section>
+
+            <!-- 우측: 텍스트 및 스타일 컨트롤 패널 -->
+            <aside class="control-panel control-panel-right">
+                <!-- 텍스트 입력 -->
+                <div class="control-group">
+                    <label class="control-label">썸네일 텍스트</label>
+                    <textarea 
+                        id="thumbnailText" 
+                        class="text-input text-input-expanded" 
+                        placeholder="썸네일에 표시할 텍스트를 입력하세요..."
+                        maxlength="200"
+                        rows="4">✨
+딸깍
+원클릭
+썸네일</textarea>
+                    <div class="text-counter" id="textCounter">12 / 200자</div>
+                    <div class="emoji-picker"></div>
+                </div>
+
+                <!-- 템플릿 선택 -->
+                <div class="control-group">
+                    <label class="control-label">템플릿</label>
+                    <div class="template-grid">
+                        <button class="template-card active" onclick="applyTemplate('modern')">
+                            <div class="template-preview" style="background: #ffffff; border: 2px solid #e9e9e7;"></div>
+                            <span class="template-name">Notion</span>
+                        </button>
+                        <button class="template-card" onclick="applyTemplate('gradient')">
+                            <div class="template-preview" style="background: #000000;"></div>
+                            <span class="template-name">Vercel</span>
+                        </button>
+                        <button class="template-card" onclick="applyTemplate('minimal')">
+                            <div class="template-preview" style="background: linear-gradient(135deg, #5e6ad2 0%, #8b5cf6 100%);"></div>
+                            <span class="template-name">Linear</span>
+                        </button>
+                        <button class="template-card" onclick="applyTemplate('bold')">
+                            <div class="template-preview" style="background: linear-gradient(135deg, #0a2540 0%, #635bff 100%);"></div>
+                            <span class="template-name">Stripe</span>
+                        </button>
+                        <button class="template-card" onclick="applyTemplate('ocean')">
+                            <div class="template-preview" style="background: #191414; border: 2px solid #1db954;"></div>
+                            <span class="template-name">Spotify</span>
+                        </button>
+                        <button class="template-card" onclick="applyTemplate('sunset')">
+                            <div class="template-preview" style="background: #ffffff; border: 3px solid #ff0000;"></div>
+                            <span class="template-name">YouTube</span>
+                        </button>
+                        <button class="template-card" onclick="applyTemplate('neon')">
+                            <div class="template-preview" style="background: #1e1e1e;"></div>
+                            <span class="template-name">Figma</span>
+                        </button>
+                        <button class="template-card" onclick="applyTemplate('pastel')">
+                            <div class="template-preview" style="background: linear-gradient(135deg, #ea4c89 0%, #f082ac 100%);"></div>
+                            <span class="template-name">Dribbble</span>
+                        </button>
+                        <button class="template-card" onclick="applyTemplate('vintage')">
+                            <div class="template-preview" style="background: #ffffff; border: 3px solid #242424;"></div>
+                            <span class="template-name">Medium</span>
+                        </button>
+                        <button class="template-card" onclick="applyTemplate('dark')">
+                            <div class="template-preview" style="background: linear-gradient(135deg, #5865f2 0%, #7289da 100%);"></div>
+                            <span class="template-name">Discord</span>
+                        </button>
+                        <button class="template-card" onclick="applyTemplate('nature')">
+                            <div class="template-preview" style="background: #ffffff; border: 4px solid #e01e5a;"></div>
+                            <span class="template-name">Slack</span>
+                        </button>
+                        <button class="template-card" onclick="applyTemplate('candy')">
+                            <div class="template-preview" style="background: #000000; border: 2px solid #e50914;"></div>
+                            <span class="template-name">Netflix</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 비율 선택 -->
+                <div class="control-group">
+                    <label class="control-label">비율</label>
+                    <div class="ratio-grid">
+                        <button class="ratio-card active" onclick="changeRatio('1:1')">1:1</button>
+                        <button class="ratio-card" onclick="changeRatio('9:16')">9:16</button>
+                        <button class="ratio-card" onclick="changeRatio('3:4')">3:4</button>
+                        <button class="ratio-card" onclick="changeRatio('4:3')">4:3</button>
+                        <button class="ratio-card" onclick="changeRatio('16:9')">16:9</button>
+                    </div>
+                </div>
+
+                <!-- 폰트 설정 -->
+                <div class="control-group">
+                    <label class="control-label">폰트</label>
+                    <select id="fontFamily" class="select-input">
+                        <!-- Sans-serif 계열 -->
+                        <optgroup label="📱 모던 고딕 (디지털 미디어)">
+                            <option value="'Noto Sans KR', sans-serif" data-weight="700">Noto Sans KR Bold</option>
+                            <option value="'Noto Sans KR', sans-serif" data-weight="500">Noto Sans KR Medium</option>
+                            <option value="'Noto Sans KR', sans-serif" data-weight="300">Noto Sans KR Light</option>
+                            <option value="'Gothic A1', sans-serif" data-weight="700">Gothic A1 Bold</option>
+                            <option value="'Gothic A1', sans-serif" data-weight="500">Gothic A1 Medium</option>
+                            <option value="'Gothic A1', sans-serif" data-weight="300">Gothic A1 Light</option>
+                        </optgroup>
+                        
+                        <!-- 강조용 볼드 -->
+                        <optgroup label="💪 강조 타이틀 (임팩트)">
+                            <option value="'Black Han Sans', sans-serif" data-weight="400">검은고딕</option>
+                            <option value="'Do Hyeon', sans-serif" data-weight="400">도현체</option>
+                            <option value="'Jua', sans-serif" data-weight="400">주아체</option>
+                        </optgroup>
+                        
+                        <!-- 명조 계열 -->
+                        <optgroup label="📰 명조체 (전문적/신뢰감)">
+                            <option value="'Noto Serif KR', serif" data-weight="700">본명조 Bold</option>
+                            <option value="'Noto Serif KR', serif" data-weight="500">본명조 Medium</option>
+                            <option value="'Nanum Myeongjo', serif" data-weight="700">나눔명조 Bold</option>
+                            <option value="'Nanum Myeongjo', serif" data-weight="400">나눔명조</option>
+                            <option value="'Song Myung', serif" data-weight="400">송명체</option>
+                        </optgroup>
+                        
+                        <!-- 손글씨 계열 -->
+                        <optgroup label="✍️ 손글씨 (친근감/감성)">
+                            <option value="'Gamja Flower', cursive" data-weight="400">감자꽃</option>
+                            <option value="'Hi Melody', cursive" data-weight="400">하이멜로디</option>
+                            <option value="'Cute Font', cursive" data-weight="400">큐트폰트</option>
+                            <option value="'Gaegu', cursive" data-weight="400">개구쟁이</option>
+                            <option value="'Poor Story', cursive" data-weight="400">가난한 이야기</option>
+                        </optgroup>
+                        
+                        <!-- 디스플레이/특수 -->
+                        <optgroup label="🎨 개성있는 폰트 (독특함)">
+                            <option value="'Gugi', cursive" data-weight="400">구기체</option>
+                            <option value="'Stylish', sans-serif" data-weight="400">스타일리시</option>
+                            <option value="'Dokdo', cursive" data-weight="400">독도체</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <!-- 글자 크기 -->
+                <div class="control-group">
+                    <label class="control-label">글자 크기</label>
+                    <div class="slider-wrapper">
+                        <input type="range" id="fontSizeScale" min="50" max="180" value="100" step="5" class="range-input">
+                        <span class="slider-value" id="fontSizeValue">100%</span>
+                    </div>
+                </div>
+
+
+            </aside>
+        </main>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/colors.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/templates.js"></script>
+    <script src="js/canvas.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/init.js"></script>
+</body>
+</html>
